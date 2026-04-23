@@ -459,6 +459,10 @@ interface class SoLoud {
   }
 
   /// Find the [AudioSource] which owns the given [handle].
+  @Deprecated(
+    "Use 'AudioSource.findByHandle' instead. "
+    'This will be removed in a future version.',
+  )
   AudioSource? findAudioSourceByHandle(SoundHandle handle) {
     for (final sound in _activeSounds) {
       if (sound.handlesInternal.contains(handle)) return sound;
@@ -631,6 +635,10 @@ interface class SoLoud {
   ///
   /// If the file is already loaded, this is a no-op (but a warning
   /// will be produced in the log).
+  @Deprecated(
+    "Use 'AudioSource.file' instead. "
+    'This will be removed in a future version.',
+  )
   Future<AudioSource> loadFile(
     String path, {
     LoadMode mode = LoadMode.memory,
@@ -711,6 +719,10 @@ interface class SoLoud {
   /// [disposeSource] manually.
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'AudioSource.mem' instead. "
+    'This will be removed in a future version.',
+  )
   Future<AudioSource> loadMem(
     String path,
     Uint8List buffer, {
@@ -814,6 +826,10 @@ interface class SoLoud {
   /// metadata changes while streaming. It returns a `[AudioMetadata] object.
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'AudioSource.setBufferStream' instead. "
+    'This will be removed in a future version.',
+  )
   AudioSource setBufferStream({
     int? maxBufferSizeBytes,
     Duration? maxBufferSizeDuration,
@@ -894,6 +910,10 @@ interface class SoLoud {
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
   ///
   /// Throws [SoLoudSoundHashNotFoundDartException] if the [sound] is not found.
+  @Deprecated(
+    "Use 'sound.resetBufferStream' instead. "
+    'This will be removed in a future version.',
+  )
   void resetBufferStream(AudioSource sound) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -916,6 +936,10 @@ interface class SoLoud {
   ///
   /// Throws a cpp error if the [sound] is not a buffer stream
   /// of type [BufferingType.released].
+  @Deprecated(
+    "Use 'sound.getStreamTimeConsumed' instead. "
+    'This will be removed in a future version.',
+  )
   Duration getStreamTimeConsumed(AudioSource sound) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -975,6 +999,10 @@ interface class SoLoud {
   /// `example/lib/buffer_stream/web_radio.dart`.
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'sound.setBufferIcyMetaInt' instead. "
+    'This will be removed in a future version.',
+  )
   void setBufferIcyMetaInt(AudioSource sound, int icyMetaInt) {
     SoLoudController().soLoudFFI.setBufferIcyMetaInt(
       sound.soundHash,
@@ -1064,6 +1092,10 @@ interface class SoLoud {
   /// formats. Probably you need to unset NO_XIPH_LIBS environment
   /// variable. Ref:
   /// https://docs.page/alnitak/flutter_soloud_docs/get_started/no_xiph_libs
+  @Deprecated(
+    "Use 'sound.addAudioDataStream' instead. "
+    'This will be removed in a future version.',
+  )
   void addAudioDataStream(AudioSource source, Uint8List audioChunk) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1102,6 +1134,10 @@ interface class SoLoud {
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
   ///
   /// Throws [SoLoudSoundHashNotFoundDartException] if the [sound] is not found.
+  @Deprecated(
+    "Use 'sound.setDataIsEnded' instead. "
+    'This will be removed in a future version.',
+  )
   void setDataIsEnded(AudioSource sound) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1124,6 +1160,10 @@ interface class SoLoud {
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
   ///
   /// Throws [SoLoudSoundHashNotFoundDartException] if the [sound] is not found.
+  @Deprecated(
+    "Use 'sound.getBufferSize' instead. "
+    'This will be removed in a future version.',
+  )
   int getBufferSize(AudioSource sound) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1165,6 +1205,10 @@ interface class SoLoud {
   ///
   /// If the file is already loaded, this is a no-op (but a warning
   /// will be produced in the log).
+  @Deprecated(
+    "Use 'AudioSource.asset' instead. "
+    'This will be removed in a future version.',
+  )
   Future<AudioSource> loadAsset(
     String key, {
     LoadMode mode = LoadMode.memory,
@@ -1218,6 +1262,10 @@ interface class SoLoud {
   ///
   /// If the file is already loaded, this is a no-op (but a warning
   /// will be produced in the log).
+  @Deprecated(
+    "Use 'AudioSource.url' instead. "
+    'This will be removed in a future version.',
+  )
   Future<AudioSource> loadUrl(
     String url, {
     LoadMode mode = LoadMode.memory,
@@ -1249,6 +1297,10 @@ interface class SoLoud {
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
   ///
   /// Returns the new sound as [AudioSource].
+  @Deprecated(
+    "Use 'AudioSource.waveform' instead. "
+    'This will be removed in a future version.',
+  )
   Future<AudioSource> loadWaveform(
     WaveForm waveform,
     bool superWave,
@@ -1280,6 +1332,10 @@ interface class SoLoud {
   /// and the new [newWaveform].
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'sound.setWaveform' instead. "
+    'This will be removed in a future version.',
+  )
   void setWaveform(AudioSource sound, WaveForm newWaveform) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1293,6 +1349,10 @@ interface class SoLoud {
   /// and the new [newScale].
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'sound.setWaveformScale' instead. "
+    'This will be removed in a future version.',
+  )
   void setWaveformScale(AudioSource sound, double newScale) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1306,6 +1366,10 @@ interface class SoLoud {
   /// and the new [newDetune].
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'sound.setWaveformDetune' instead. "
+    'This will be removed in a future version.',
+  )
   void setWaveformDetune(AudioSource sound, double newDetune) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1319,6 +1383,10 @@ interface class SoLoud {
   /// and the new [newFrequency].
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'sound.setWaveformFreq' instead. "
+    'This will be removed in a future version.',
+  )
   void setWaveformFreq(AudioSource sound, double newFrequency) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1332,6 +1400,10 @@ interface class SoLoud {
   /// and the new [superwave] value.
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'sound.setWaveformSuperWave' instead. "
+    'This will be removed in a future version.',
+  )
   void setWaveformSuperWave(AudioSource sound, bool superwave) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1347,6 +1419,10 @@ interface class SoLoud {
   /// Returns the new sound as [AudioSource].
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'AudioSource.speechText' instead. "
+    'This will be removed in a future version.',
+  )
   AudioSource speechText(String textToSpeech) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1405,6 +1481,10 @@ interface class SoLoud {
   ///
   /// Throws [SoLoudSoundHashNotFoundDartException] if the given [sound]
   /// is not found.
+  @Deprecated(
+    "Use 'sound.play' instead. "
+    'This will be removed in a future version.',
+  )
   SoundHandle play(
     AudioSource sound, {
     int busId = 0,
@@ -1467,6 +1547,10 @@ interface class SoLoud {
   /// Returns the [AudioSource] for the playing source.
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'AudioSource.playSource' instead. "
+    'This will be removed in a future version.',
+  )
   Future<AudioSource> playSource({
     String? asset,
     String? file,
@@ -1637,6 +1721,10 @@ interface class SoLoud {
   /// do not attempt to play it.
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'source.dispose' instead. "
+    'This will be removed in a future version.',
+  )
   Future<void> disposeSource(AudioSource source) async {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -1766,6 +1854,10 @@ interface class SoLoud {
   /// Returns the length as a [Duration].
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
+  @Deprecated(
+    "Use 'source.getLength' instead. "
+    'This will be removed in a future version.',
+  )
   Duration getLength(AudioSource source) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -2022,6 +2114,10 @@ interface class SoLoud {
   ///  *  [getActiveVoiceCount] concurrent sounds that are playing.
   ///  *  [getVoiceCount] the number of voices currently playing.
   /// specific audio source.
+  @Deprecated(
+    "Use 'audioSource.countAudioSource' instead. "
+    'This will be removed in a future version.',
+  )
   int countAudioSource(AudioSource audioSource) {
     if (!isInitialized) {
       throw const SoLoudNotInitializedException();
@@ -2700,6 +2796,10 @@ interface class SoLoud {
   ///
   /// Throws [SoLoudBufferStreamCanBePlayedOnlyOnceCppException] if we try to
   /// play a BufferStream using `release` buffer type more than once.
+  @Deprecated(
+    "Use 'sound.play3d' instead. "
+    'This will be removed in a future version.',
+  )
   SoundHandle play3d(
     AudioSource sound,
     double posX,
