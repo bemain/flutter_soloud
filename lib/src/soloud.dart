@@ -1547,10 +1547,6 @@ interface class SoLoud {
   /// Returns the [AudioSource] for the playing source.
   ///
   /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
-  @Deprecated(
-    "Use 'AudioSource.playSource' instead. "
-    'This will be removed in a future version.',
-  )
   Future<AudioSource> playSource({
     String? asset,
     String? file,

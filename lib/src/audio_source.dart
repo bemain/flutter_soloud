@@ -334,49 +334,6 @@ class AudioSource {
     onMetadata: onMetadata,
   );
 
-  /// A simpler way to process the loading of the sound and then play it.
-  ///
-  /// Provide either [asset], [file], or [url] (assert only one of these 3).
-  /// Depending on the parameter given, the relative `load*` method is called
-  /// with their `autoDispose` parameter set to true.
-  ///
-  /// The difference between this method and calling `load*` and then
-  /// `play` is that this method will start playing the sound as soon as it
-  /// will take to load it. This means that there will be a lag between
-  /// the call to this method and the actual start of the sound.
-  ///
-  /// By default, the [mode] parameter is set to [LoadMode.disk] to speedup
-  /// the loading process and to have web compatibility.
-  ///
-  /// See [play] for more information about the parameters.
-  ///
-  /// Returns the [AudioSource] for the playing source.
-  ///
-  /// Throws [SoLoudNotInitializedException] if the engine is not initialized.
-  static Future<AudioSource> playSource({
-    String? asset,
-    String? file,
-    String? url,
-    LoadMode mode = LoadMode.disk,
-    int busId = 0,
-    double volume = 1,
-    double pan = 0,
-    bool paused = false,
-    bool looping = false,
-    Duration loopingStartAt = Duration.zero,
-  }) => SoLoud.instance.playSource(
-    asset: asset,
-    file: file,
-    url: url,
-    mode: mode,
-    busId: busId,
-    volume: volume,
-    pan: pan,
-    paused: paused,
-    looping: looping,
-    loopingStartAt: loopingStartAt,
-  );
-
   /// The handles of currently playing instances of this sound.
   ///
   /// A sound (expressed as [AudioSource]) can be loaded once, but then
